@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noor Studio - Connected | Nagi Lab</title>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<main>
+  <nav><a href="/">Nagi Lab</a><a href="/noor/">Noor Studio</a></nav>
+  <h1>Noor Studio</h1>
+  <p id="msg">Connecting…</p>
+  <p>Authorization code: <code id="code"></code></p>
+  <p>Return to Noor Studio and paste this code to finish connecting the account.</p>
+<script>
+const q=new URLSearchParams(location.search);
+document.getElementById('code').textContent=q.get('code')||'(none)';
+document.getElementById('msg').textContent=q.get('error')?('Authorization failed: '+q.get('error')):'TikTok account authorized.';
+</script>
+</main>
+</body>
+</html>
